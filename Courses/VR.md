@@ -6,6 +6,8 @@ title: "バーチャルリアリティ"
 
 [Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
 
+{% include course-network.html current="VR" %}
+
 **理論・原理｜人間の知覚とVRシステムの技術体系**
 
 ## 意義・目的
