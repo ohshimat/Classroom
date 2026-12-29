@@ -1,0 +1,144 @@
+/* Classroom course network v1.0 — dependency-free, user-driven motion. */
+(() => {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg';
+  const nodes=[
+    {id:'CT-Reading',name:'クリエイティブテクノロジー・リーディング',label:'CTリーディング',sub:'研究・考察',type:'research',summary:'論文調査・輪講を通じ，研究動向と技術・社会の可能性を探求する．'},
+    {id:'VR',name:'バーチャルリアリティ',label:'VR',sub:'理論・原理',type:'theory',summary:'人の知覚，表示，センシング，インタラクションの原理を体系的に学ぶ．'},
+    {id:'iCG',name:'クリエイティブテクノロジー実習Ⅰ',label:'iCG',sub:'基礎技術',type:'practice',summary:'CGの原理をプログラムとして実装し，設計・検証する．'},
+    {id:'iVR',name:'クリエイティブテクノロジー実習Ⅱ',label:'iVR',sub:'システム統合',type:'practice',summary:'複数の要素技術を統合し，VR体験を創出・検証する．'},
+    {id:'MREAL',name:'社会連携プログラム（キヤノン）',label:'MREAL',sub:'社会実装へ',type:'practice',summary:'UnityとMREALを用いたチーム開発により，社会応用を目指す．'}
+  ];
+  const edges=[
+    ['iCG','iVR','sequence','CGの原理・実装からVRの要素技術の統合へ'],
+    ['iVR','MREAL','sequence','システム統合・実機検証から社会応用・技術選択へ'],
+    ['iCG','MREAL','sequence','基礎原理・設計の経験を応用システム開発へ'],
+    ['VR','iCG','theory','映像生成を支える理論と実装の接続'],
+    ['VR','iVR','theory','表示・センシング・インタラクションの原理と実機検証'],
+    ['VR','MREAL','theory','MR・トラッキングの原理と方式選択'],
+    ['CT-Reading','VR','research','技術原理と研究論文・技術動向の考察'],
+    ['CT-Reading','iCG','research','実装経験と研究方法の理解'],
+    ['CT-Reading','iVR','research','システム実現の経験と研究の考察'],
+    ['CT-Reading','MREAL','research','社会応用の経験と研究課題・将来展望']
+  ].map(([a,b,type,desc])=>({a,b,type,desc}));
+  const make=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
+  const html=(tag,str,cls)=>{const el=document.createElement(tag);if(str)el.textContent=str;if(cls)el.className=cls;return el;};
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let count=0;
+  function init(root){
+    const svg=root.querySelector('.cn-graph'), detail=root.querySelector('.cn-detail');
+    const current=nodes.some(n=>n.id===root.dataset.current)?root.dataset.current:null;
+    const fallback=Array.from(root.querySelectorAll('.cn-fallback a'));
+    const href=Object.fromEntries(nodes.map((n,i)=>[n.id,fallback[i].href]));
+    const nodeEls={}, edgeEls=[];
+    let layout='curriculum', selected=current, pos={}, W=720,H=460,nw=164,nh=66, raf=0, dragging=null,narrow=false;
+    const uid='cn-arrow-'+(++count);
+    const defs=make('defs'), marker=make('marker',{id:uid,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+    marker.append(make('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#477e78'}));defs.append(marker);svg.append(defs);
+    const edgeLayer=make('g',{'aria-hidden':'true'}), nodeLayer=make('g');
+    svg.append(edgeLayer,nodeLayer);
+    edges.forEach(e=>{
+      const path=make('path',{class:'cn-edge '+e.type});
+      if(e.type==='sequence')path.setAttribute('marker-end','url(#'+uid+')');
+      edgeLayer.append(path);edgeEls.push({e,path});
+    });
+    nodes.forEach(n=>{
+      const g=make('g',{class:'cn-node'+(current===n.id?' current':''),'data-type':n.type,role:'button',tabindex:'0','aria-label':n.name+(current===n.id?'（現在のページ）':''),'aria-pressed':'false'});
+      const title=make('title');title.textContent=n.name;g.append(title);
+      const rect=make('rect',{rx:12});
+      const label=make('text',{'font-weight':650,'font-size':17,y:current===n.id?-6:-3});label.textContent=n.label;
+      const sub=make('text',{class:'cn-sub','font-size':12,y:current===n.id?12:17});sub.textContent=n.sub;
+      g.append(rect,label,sub);
+      if(current===n.id){const t=make('text',{class:'cn-current',y:26});t.textContent='現在の科目';g.append(t);}
+      g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id);}});
+      g.addEventListener('pointerdown',ev=>{
+        if(ev.button!==0||dragging)return;
+        ev.preventDefault();g.focus({preventScroll:true});cancelAnimationFrame(raf);
+        const p=point(ev);dragging={id:n.id,pointer:ev.pointerId,x:p.x,y:p.y,ox:pos[n.id].x,oy:pos[n.id].y,moved:false};
+        g.setPointerCapture(ev.pointerId);
+      });
+      g.addEventListener('pointermove',ev=>{
+        if(!dragging||dragging.pointer!==ev.pointerId||dragging.id!==n.id)return;
+        const p=point(ev),dx=p.x-dragging.x,dy=p.y-dragging.y;
+        if(Math.hypot(dx,dy)>5)dragging.moved=true;
+        if(dragging.moved){pos[n.id]={x:clamp(dragging.ox+dx,nw/2+7,W-nw/2-7),y:clamp(dragging.oy+dy,nh/2+7,H-nh/2-7)};render();}
+      });
+      const end=ev=>{if(!dragging||dragging.pointer!==ev.pointerId||dragging.id!==n.id)return;const d=dragging;dragging=null;if(ev.type==='pointerup'&&!d.moved)select(n.id);};
+      g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('lostpointercapture',end);
+      nodeLayer.append(g);nodeEls[n.id]={g,rect,label,sub};
+    });
+    function point(ev){const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const ctm=svg.getScreenCTM();return ctm?p.matrixTransform(ctm.inverse()):p;}
+    function clamp(n,min,max){return Math.min(max,Math.max(min,n));}
+    function targets(){
+      if(layout==='curriculum'){
+        return narrow?{'CT-Reading':{x:180,y:70},VR:{x:180,y:419},iCG:{x:59,y:242},iVR:{x:180,y:242},MREAL:{x:301,y:242}}:
+        {'CT-Reading':{x:360,y:64},VR:{x:360,y:398},iCG:{x:106,y:230},iVR:{x:360,y:230},MREAL:{x:614,y:230}};
+      }
+      const order=['CT-Reading','MREAL','iVR','iCG','VR'];
+      const rx=narrow?118:250,ry=narrow?165:160;
+      return Object.fromEntries(order.map((id,i)=>{const a=-Math.PI/2+i*Math.PI*2/5;return [id,{x:W/2+rx*Math.cos(a),y:H/2+ry*Math.sin(a)}];}));
+    }
+    function boundary(p,q){
+      const dx=q.x-p.x,dy=q.y-p.y;
+      const k=Math.min((nw/2+2)/Math.max(Math.abs(dx),.0001),(nh/2+2)/Math.max(Math.abs(dy),.0001),1);
+      return {x:p.x+dx*k,y:p.y+dy*k};
+    }
+    function render(){
+      if(nodes.some(n=>!pos[n.id]))return;
+      nodes.forEach(n=>nodeEls[n.id].g.setAttribute('transform','translate('+pos[n.id].x+' '+pos[n.id].y+')'));
+      edgeEls.forEach(({e,path})=>{
+        const a=pos[e.a],b=pos[e.b];
+        if(e.a==='iCG'&&e.b==='MREAL'){
+          const c={x:(a.x+b.x)/2,y:Math.min(a.y,b.y)- (narrow?96:108)};
+          const s=boundary(a,c),t=boundary(b,c);
+          path.setAttribute('d','M '+s.x+' '+s.y+' Q '+c.x+' '+c.y+' '+t.x+' '+t.y);
+        }else{
+          const s=boundary(a,b),t=boundary(b,a);
+          path.setAttribute('d','M '+s.x+' '+s.y+' L '+t.x+' '+t.y);
+        }
+      });
+    }
+    function move(animate){
+      cancelAnimationFrame(raf);
+      const goal=targets();
+      if(!animate||reduced.matches||!Object.keys(pos).length){pos=goal;render();return;}
+      const start=Object.fromEntries(nodes.map(n=>[n.id,{...pos[n.id]}]));const t0=performance.now();
+      const frame=t=>{const u=Math.min(1,(t-t0)/560),s=1-Math.pow(1-u,3);
+        nodes.forEach(n=>{const a=start[n.id],b=goal[n.id];pos[n.id]={x:a.x+(b.x-a.x)*s,y:a.y+(b.y-a.y)*s};});render();if(u<1)raf=requestAnimationFrame(frame);};
+      raf=requestAnimationFrame(frame);
+    }
+    function size(force=false){
+      const small=root.clientWidth<540;
+      if(!force&&small===narrow)return;
+      dragging=null;narrow=small;W=small?360:720;H=small?480:460;nw=small?108:164;nh=small?70:66;
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      Object.values(nodeEls).forEach(({rect,label,sub})=>{rect.setAttribute('x',-nw/2);rect.setAttribute('y',-nh/2);rect.setAttribute('width',nw);rect.setAttribute('height',nh);label.setAttribute('font-size',small?14:17);sub.setAttribute('font-size',small?11:12);});
+      move(false);
+    }
+    function select(id){
+      selected=id;
+      nodes.forEach(n=>{const g=nodeEls[n.id].g;g.classList.toggle('selected',n.id===id);g.setAttribute('aria-pressed',String(n.id===id));});
+      edgeEls.forEach(({e,path})=>{const active=!!id&&(e.a===id||e.b===id);path.classList.toggle('active',active);path.classList.toggle('muted',!!id&&!active);});
+      detail.replaceChildren();
+      if(!id){
+        detail.append(html('h3','5科目の学びの接続'),html('p','理論・研究・実践が相互に接続し，iCGからiVR，MREALへ制作・実装の学びが発展する．科目を選択すると，接続の意味と詳細ページへのリンクを表示する．'));
+        const list=html('ul');nodes.forEach(n=>{const li=html('li'),a=html('a',n.name);a.href=href[n.id];if(n.id===current)a.setAttribute('aria-current','page');li.append(a);list.append(li);});detail.append(list);return;
+      }
+      const n=nodes.find(v=>v.id===id);
+      detail.append(html('h3',n.name+(id===current?'（現在の科目）':'')),html('p',n.summary));
+      const open=html('a','科目の詳細ページへ →','cn-open');open.href=href[id];if(id===current)open.setAttribute('aria-current','page');detail.append(open);
+      const list=html('ul');
+      edges.filter(e=>e.a===id||e.b===id).forEach(e=>{const other=nodes.find(v=>v.id===(e.a===id?e.b:e.a));const li=html('li'),a=html('a',other.label);a.href=href[other.id];li.append(a,document.createTextNode('：'+e.desc));list.append(li);});detail.append(list);
+    }
+    const buttons=root.querySelectorAll('[data-layout]');
+    buttons.forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));move(true);}));
+    root.querySelector('[data-reset]').addEventListener('click',()=>move(true));
+    root.querySelector('[data-all]').addEventListener('click',()=>select(null));
+    size(true);select(current);
+    root.querySelectorAll('.cn-controls,.cn-graph,.cn-legend,.cn-detail').forEach(el=>el.removeAttribute('hidden'));
+    root.querySelector('.cn-fallback').hidden=true;
+    if('ResizeObserver' in window){const ro=new ResizeObserver(()=>size());ro.observe(root);}else window.addEventListener('resize',()=>size());
+  }
+  function start(){document.querySelectorAll('[data-course-network]').forEach(root=>{if(root.dataset.initialized)return;try{init(root);root.dataset.initialized='true';}catch(e){console.warn('Classroom network unavailable',e);}});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
