@@ -6,6 +6,8 @@ title: "クリエイティブテクノロジー実習Ⅰ（iCG）"
 
 [Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
 
+{% include course-network.html current="iCG" %}
+
 **基礎技術｜インタラクティブCGの原理を実装する**
 
 ## 意義・目的
