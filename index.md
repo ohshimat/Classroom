@@ -10,6 +10,14 @@ Education, Curriculum & Teaching Practice Archive
 
 **教育の本質的な思考と創造的な判断に集中する．**
 
+## Classroom Charter｜Classroom憲章
+
+**授業は期間を持つが，学びには期間を設けない．**
+
+履修の有無や受講期間に制約されず，学生が教材にアクセスし，科目を横断して主体的かつ継続的に学べる教育環境を目指す．Classroomは教材そのものを備えた開かれた学習環境として発展する．
+
+[Classroom憲章（全文）](Charter.html) — Accessibility / Continuity / Connectivity / Interactivity / Reusability / Evolvability
+
 ## Current focus — 2026-12-29
 
 2027年度の5科目のシラバス改定を完了（担当教員の報告に基づく）．関連科目の体系化，到達目標と評価の整合，生成AIとの協働，技術文書作成能力の段階的な発展について知見を整理した．
@@ -51,6 +59,6 @@ Education, Curriculum & Teaching Practice Archive
 - [AI-MR_Bible](https://github.com/ohshimat/AI-MR_Bible) — 研究・技術の知識基盤
 - [README（共同作業の再開）](https://github.com/ohshimat/Classroom/blob/main/README.md)
 
-本サイトは公開可能な教育上の知見をまとめた資料庫であり，大学の公式シラバスや規程を代替するものではない．
+本サイトは公開可能な教育上の知見と教材を蓄積する学習環境であり，大学の公式シラバスや規程を代替するものではない．
 
 更新日：2026-12-29
