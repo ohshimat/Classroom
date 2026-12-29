@@ -6,6 +6,8 @@ title: "クリエイティブテクノロジー・リーディング"
 
 [Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
 
+{% include course-network.html current="CT-Reading" %}
+
 **研究・考察｜XR技術の学術的理解と将来展望**
 
 ## 意義・目的
