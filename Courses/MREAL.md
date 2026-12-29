@@ -6,6 +6,8 @@ title: "社会連携プログラム（キヤノン）"
 
 [Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
 
+{% include course-network.html current="MREAL" %}
+
 **社会実装への発展｜MR応用システムをチームで企画・開発・評価する**
 
 ## 意義・目的
