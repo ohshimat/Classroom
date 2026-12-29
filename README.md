@@ -1,2 +1,45 @@
 # Classroom
-Education, Curriculum &amp; Teaching Practice Archive
+
+Education, Curriculum & Teaching Practice Archive
+
+教育理念，教育課程，授業設計，教育実践の共有記憶．Markdownを原本とし，GitHub Pagesで閲覧する．
+
+**教育の本質的な思考と創造的な判断に集中する．**
+
+公開予定：[Classroom](https://ohshimat.github.io/Classroom/)（Pages設定・表示確認は別途実施）
+
+## 1. 共通ガイドライン
+
+| 文書 | 用途 |
+|---|---|
+| [教育設計の基本原則](Documents/DesignPrinciples.md) | 教育理念・設計判断 |
+| [シラバス作成・改定ガイドライン](Documents/SyllabusGuidelines.md) | 年度更新・科目間の整合性確認 |
+| [Chat-to-GitHub Workflow](Documents/ChatToGitHubWorkflow.md) | AIとの共同作業・文書更新・再開 |
+
+各文書は初期整理版（Version 0.1）とし，教育実践を通じて更新する．
+
+## 2. 教育体系と実践
+
+- [教育体系](Curriculum/CurriculumMap.md)
+- [科目別資料](Courses/index.md)
+- [教育実践](TeachingPractice/index.md)
+- [生成AIとの協働](AI-Collaboration/GenerativeAIPolicy.md)
+- [2027年度シラバス改定記録](ActivityLogs/Syllabus2027.md)
+
+## 3. 関連する知識基盤
+
+- [Garage](https://github.com/ohshimat/Garage)：研究環境・整備・動態保存
+- [AI-MR_Bible](https://github.com/ohshimat/AI-MR_Bible)：研究・技術の知識基盤
+
+## 4. 共同作業の再開
+
+> Classroomの共同作業を再開します．ohshimat/Classroom の README.md と関連するガイドライン，対象文書の最新版を取得してください．既存の教育方針と構造を踏まえて活動し，成果物を公開可能な範囲でGitHubに反映し，登録結果と未確認事項を報告してください．
+
+## 5. 公開・維持方針
+
+- ここには公開可能な教育上の知見のみ登録する．公式シラバス・規程を代替しない．
+- 大学内部の入稿URL，認証情報，学生情報，非公開教材，企業の非公開資料等は収録しない．
+- 原本を更新する際はREADMEと公開目次も必要に応じて更新する．
+- 登録結果，公開表示，教育効果の検証状況を区別する．
+
+更新日：2026-12-29．
