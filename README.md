@@ -8,6 +8,12 @@ Education, Curriculum & Teaching Practice Archive
 
 公開サイト：[Classroom](https://ohshimat.github.io/Classroom/)
 
+## 0. Classroom憲章
+
+**授業は期間を持つが，学びには期間を設けない．**
+
+[Classroom憲章（Charter）](Charter.md)を上位理念とする．アクセスの開放性，学びの継続性，接続性，インタラクティブ性，教育資産の再利用性，教育環境の発展性の6原則に基づき，教材そのものを備えた開かれた学習環境を整備する．
+
 ## 1. 共通ガイドライン
 
 | 文書 | 用途 |
@@ -48,7 +54,7 @@ Education, Curriculum & Teaching Practice Archive
 
 ## 5. 共同作業の再開
 
-> Classroomの共同作業を再開します．ohshimat/Classroom の README.md と関連するガイドライン，対象文書の最新版を取得してください．既存の教育方針と構造を踏まえて活動し，成果物を公開可能な範囲でGitHubに反映し，登録結果と未確認事項を報告してください．
+> Classroomの共同作業を再開します．ohshimat/Classroom の README.md と Classroom憲章（Charter.md），関連するガイドライン，対象文書の最新版を取得してください．既存の教育方針と構造を踏まえて活動し，成果物を公開可能な範囲でGitHubに反映し，登録結果と未確認事項を報告してください．
 
 ## 6. 公開・維持方針
 
