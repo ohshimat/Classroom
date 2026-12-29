@@ -88,7 +88,11 @@
       nodes.forEach(n=>nodeEls[n.id].g.setAttribute('transform','translate('+pos[n.id].x+' '+pos[n.id].y+')'));
       edgeEls.forEach(({e,path})=>{
         const a=pos[e.a],b=pos[e.b];
-        if(e.a==='iCG'&&e.b==='MREAL'){
+        if(layout==='curriculum'&&e.a==='CT-Reading'&&e.b==='VR'){
+          const c={x:(a.x+b.x)/2-(narrow?122:240),y:(a.y+b.y)/2};
+          const s=boundary(a,c),t=boundary(b,c);
+          path.setAttribute('d','M '+s.x+' '+s.y+' Q '+c.x+' '+c.y+' '+t.x+' '+t.y);
+        }else if(e.a==='iCG'&&e.b==='MREAL'){
           const c={x:(a.x+b.x)/2,y:Math.min(a.y,b.y)- (narrow?96:108)};
           const s=boundary(a,c),t=boundary(b,c);
           path.setAttribute('d','M '+s.x+' '+s.y+' Q '+c.x+' '+c.y+' '+t.x+' '+t.y);
