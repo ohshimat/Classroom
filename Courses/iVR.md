@@ -6,6 +6,8 @@ title: "クリエイティブテクノロジー実習Ⅱ（iVR）"
 
 [Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
 
+{% include course-network.html current="iVR" %}
+
 **システム統合｜身体性と3次元空間性を活かしたVR体験の創出**
 
 ## 意義・目的
