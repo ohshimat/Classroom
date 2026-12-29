@@ -8,6 +8,8 @@ title: 科目別資料
 
 {% include course-network.html current="all" %}
 
+ネットワークマップの開発・更新については，[授業準備室｜Curriculum Network](../Preparation/Tools/CurriculumNetwork/)を参照すること．
+
 | 科目 | 学びの重点 | 方法の特徴 |
 |---|---|---|
 | [クリエイティブテクノロジー・リーディング](CT-Reading.html) | 大学院の研究・考察 | 論文調査・輪講・ディスカッション |
