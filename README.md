@@ -6,7 +6,7 @@ Education, Curriculum & Teaching Practice Archive
 
 **教育の本質的な思考と創造的な判断に集中する．**
 
-公開予定：[Classroom](https://ohshimat.github.io/Classroom/)（Pages設定・表示確認は別途実施）
+公開サイト：[Classroom](https://ohshimat.github.io/Classroom/)
 
 ## 1. 共通ガイドライン
 
@@ -21,7 +21,12 @@ Education, Curriculum & Teaching Practice Archive
 ## 2. 教育体系と実践
 
 - [教育体系](Curriculum/CurriculumMap.md)
-- [科目別資料](Courses/index.md)
+- [科目別資料（5科目の相互リンク）](Courses/index.md)
+  - [クリエイティブテクノロジー・リーディング](Courses/CT-Reading.md)
+  - [バーチャルリアリティ](Courses/VR.md)
+  - [クリエイティブテクノロジー実習Ⅰ（iCG）](Courses/iCG.md)
+  - [クリエイティブテクノロジー実習Ⅱ（iVR）](Courses/iVR.md)
+  - [社会連携プログラム（キヤノン）](Courses/MREAL.md)
 - [教育実践](TeachingPractice/index.md)
 - [生成AIとの協働](AI-Collaboration/GenerativeAIPolicy.md)
 - [2027年度シラバス改定記録](ActivityLogs/Syllabus2027.md)
