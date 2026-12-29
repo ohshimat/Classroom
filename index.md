@@ -31,6 +31,11 @@ Education, Curriculum & Teaching Practice Archive
   - [クリエイティブテクノロジー実習Ⅱ（iVR）](Courses/iVR.html) — VRの要素技術の統合
   - [社会連携プログラム（キヤノン）](Courses/MREAL.html) — MR技術の社会応用
 
+## Preparation Room｜授業準備室
+
+- [授業準備室](Preparation/) — 授業設計・教材準備・教育支援ツールの開発と保守
+- [Curriculum Network](Preparation/Tools/CurriculumNetwork/) — 科目ネットワークの実行例，設計・開発仕様，更新・検証手順，開発履歴
+
 ## Teaching Practice & AI Collaboration
 
 - [教育実践](TeachingPractice/)
