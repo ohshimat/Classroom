@@ -4,7 +4,7 @@ title: "クリエイティブテクノロジー・リーディング"
 ---
 # クリエイティブテクノロジー・リーディング
 
-[Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
+[Classroom](../index.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
 
 {% include course-network.html current="CT-Reading" %}
 
@@ -29,7 +29,7 @@ title: "クリエイティブテクノロジー・リーディング"
 - [iCG](iCG.html)・[iVR](iVR.html)：実装・検証を通じて得られる技術的理解は，研究の方法や実現可能性を考察する基盤となる．
 - [社会連携プログラム（キヤノン）](MREAL.html)：社会応用・評価の実践は研究課題を考える素材となり，研究動向の理解は応用の可能性を広げる．
 
-これらは教育内容の接続であり，大学院科目と学部科目との正式な履修順序を意味しない．
+これらは学習内容の接続であり，大学院科目と学部科目との正式な履修順序を意味しない．
 
 ## 共通方針
 [教育設計の基本原則](../Documents/DesignPrinciples.html) ／ [生成AIとの協働](../AI-Collaboration/GenerativeAIPolicy.html)
