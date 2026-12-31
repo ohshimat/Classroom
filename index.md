@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Classroom
+title: "Classroom /映像学部クリエイティブテクノロジーゾーン・大島担当科目"
 ---
-# Classroom
+# Classroom /映像学部クリエイティブテクノロジーゾーン・大島担当科目
 
 Education, Curriculum & Teaching Practice Archive
 
-教育理念，教育課程，授業設計，教育実践を蓄積し，人間とAIの協働を通じて継続的に改善するための知識基盤．
+科目を横断して知識・技術・実践経験を結びつけ，自分の関心に応じて学びを深めるための学習環境．教材や学習資料を蓄積し，人間とAIの協働を通じて継続的に改善する．
 
 **教育の本質的な思考と創造的な判断に集中する．**
 
@@ -33,8 +33,8 @@ Education, Curriculum & Teaching Practice Archive
 
 ## Curriculum & Courses
 
-- [教育体系](Curriculum/CurriculumMap.html)
-- [科目別資料（7科目の意義・目的・方法・接続）](Courses/)
+- [学習体系](Curriculum/CurriculumMap.html)
+- [科目ネットワーク（7科目の意義・目的・方法・接続）](Courses/)
   - [クリエイティブテクノロジー・リーディング](Courses/CT-Reading.html) — 大学院の研究・考察
   - [バーチャルリアリティ](Courses/VR.html) — 技術原理と体系的理解
   - [クリエイティブテクノロジー実習Ⅰ（iCG）](Courses/iCG.html) — CGの基礎原理と実装
