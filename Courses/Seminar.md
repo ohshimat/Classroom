@@ -81,6 +81,6 @@ Embodied Sphere Laboratory（ESL）の活動として，学生一人ひとりの
 
 ---
 
-2027年度映像文化演習要項（14クラス）に基づく教育内容の紹介．履修・選考等の手続きに関する情報は掲載対象外としています．
+2027年度映像文化演習要項（14クラス）に基づく学習内容の紹介．履修・選考等の手続きに関する情報は掲載対象外としています．
 
-[科目一覧](index.html) ／ [教育体系](../Curriculum/CurriculumMap.html)
+[科目ネットワーク](index.html) ／ [学習体系](../Curriculum/CurriculumMap.html)
