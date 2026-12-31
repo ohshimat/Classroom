@@ -18,9 +18,11 @@ Education, Curriculum & Teaching Practice Archive
 
 [Classroom憲章（全文）](Charter.html) — Accessibility / Continuity / Connectivity / Interactivity / Reusability / Evolvability
 
-## Current focus — 2026-12-29
+## Current focus — 2027-01-01
 
 2027年度の5科目のシラバス改定を完了（担当教員の報告に基づく）．関連科目の体系化，到達目標と評価の整合，生成AIとの協働，技術文書作成能力の段階的な発展について知見を整理した．
+
+学部のVR・CT実習・MREALでの学びを映像文化演習から卒業研究へと統合する「学びの結晶化」レイヤーを新設した．
 
 ## Documents
 
@@ -32,12 +34,17 @@ Education, Curriculum & Teaching Practice Archive
 ## Curriculum & Courses
 
 - [教育体系](Curriculum/CurriculumMap.html)
-- [科目別資料（5科目の意義・目的・方法・接続）](Courses/)
+- [科目別資料（7科目の意義・目的・方法・接続）](Courses/)
   - [クリエイティブテクノロジー・リーディング](Courses/CT-Reading.html) — 大学院の研究・考察
   - [バーチャルリアリティ](Courses/VR.html) — 技術原理と体系的理解
   - [クリエイティブテクノロジー実習Ⅰ（iCG）](Courses/iCG.html) — CGの基礎原理と実装
   - [クリエイティブテクノロジー実習Ⅱ（iVR）](Courses/iVR.html) — VRの要素技術の統合
   - [社会連携プログラム（キヤノン）](Courses/MREAL.html) — MR技術の社会応用
+
+### 学びの結晶化 — Crystallization of Learning
+
+- [映像文化演習](Courses/Seminar.html) — 3・4回生：学びの統合，研究課題の形成・深化
+- [卒業研究](Courses/GraduationResearch.html) — 4回生：研究成果への結晶化，卒業へ
 
 ## Preparation Room｜授業準備室
 
@@ -61,4 +68,4 @@ Education, Curriculum & Teaching Practice Archive
 
 本サイトは公開可能な教育上の知見と教材を蓄積する学習環境であり，大学の公式シラバスや規程を代替するものではない．
 
-更新日：2026-12-29
+更新日：2027-01-01
