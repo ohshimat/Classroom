@@ -4,7 +4,7 @@ title: "バーチャルリアリティ"
 ---
 # バーチャルリアリティ
 
-[Classroom](../index.html) ／ [科目一覧](./) ／ [教育体系](../Curriculum/CurriculumMap.html)
+[Classroom](../index.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
 
 {% include course-network.html current="VR" %}
 
