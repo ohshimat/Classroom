@@ -27,12 +27,15 @@ Education, Curriculum & Teaching Practice Archive
 ## 2. 教育体系と実践
 
 - [教育体系](Curriculum/CurriculumMap.md)
-- [科目別資料（5科目の相互リンク）](Courses/index.md)
+- [科目別資料（7科目の相互リンク）](Courses/index.md)
   - [クリエイティブテクノロジー・リーディング](Courses/CT-Reading.md)
   - [バーチャルリアリティ](Courses/VR.md)
   - [クリエイティブテクノロジー実習Ⅰ（iCG）](Courses/iCG.md)
   - [クリエイティブテクノロジー実習Ⅱ（iVR）](Courses/iVR.md)
   - [社会連携プログラム（キヤノン）](Courses/MREAL.md)
+  - **学びの結晶化（Crystallization of Learning）**
+    - [映像文化演習（3・4回生）](Courses/Seminar.md)
+    - [卒業研究（4回生）](Courses/GraduationResearch.md)
 - [教育実践](TeachingPractice/index.md)
 - [生成AIとの協働](AI-Collaboration/GenerativeAIPolicy.md)
 - [2027年度シラバス改定記録](ActivityLogs/Syllabus2027.md)
@@ -63,4 +66,4 @@ Education, Curriculum & Teaching Practice Archive
 - 原本を更新する際はREADMEと公開目次も必要に応じて更新する．
 - 登録結果，公開表示，教育効果の検証状況を区別する．
 
-更新日：2026-12-29．
+更新日：2027-01-01．
