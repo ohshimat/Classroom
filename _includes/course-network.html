@@ -1,27 +1,30 @@
 <section class="course-net" data-course-network data-current="{{ include.current | default: 'all' | escape }}" aria-label="科目ネットワーク">
   <h2>科目ネットワーク <small>Curriculum Network</small></h2>
-  <p class="cn-intro">科目を選ぶと接続の意味を表示します．ノードをドラッグして配置を変えられます．矢印は学びの発展関係を示し，履修順序を指定するものではありません．</p>
+  <p class="cn-intro">科目を選ぶと接続の意味を表示します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は教育内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
   <div class="cn-controls" hidden>
     <button type="button" data-layout="curriculum" aria-pressed="true">教育体系</button>
     <button type="button" data-layout="network" aria-pressed="false">ネットワーク</button>
     <button type="button" data-reset>配置を戻す</button>
     <button type="button" data-all>全体表示</button>
   </div>
-  <svg class="cn-graph" role="group" aria-label="操作可能な5科目の関係図" hidden></svg>
+  <svg class="cn-graph" role="group" aria-label="操作可能な7科目の関係図" hidden></svg>
   <div class="cn-legend" hidden>
     <span><i class="cn-line sequence"></i>実装の発展</span>
     <span><i class="cn-line theory"></i>理論と実践</span>
     <span><i class="cn-line research"></i>研究と実践</span>
+    <span><i class="cn-line crystallization"></i>学びの結晶化</span>
   </div>
   <div class="cn-detail" aria-live="polite" hidden></div>
   <div class="cn-fallback">
     <p><strong>科目別ページ</strong></p>
     <ul>
-      <li><a href="{{ '/Courses/CT-Reading.html' | relative_url }}">CTリーディング</a></li>
-      <li><a href="{{ '/Courses/VR.html' | relative_url }}">バーチャルリアリティ</a></li>
-      <li><a href="{{ '/Courses/iCG.html' | relative_url }}">iCG</a></li>
-      <li><a href="{{ '/Courses/iVR.html' | relative_url }}">iVR</a></li>
-      <li><a href="{{ '/Courses/MREAL.html' | relative_url }}">社会連携プログラム（MREAL）</a></li>
+      <li><a data-course-id="CT-Reading" href="{{ '/Courses/CT-Reading.html' | relative_url }}">CTリーディング</a></li>
+      <li><a data-course-id="VR" href="{{ '/Courses/VR.html' | relative_url }}">バーチャルリアリティ</a></li>
+      <li><a data-course-id="iCG" href="{{ '/Courses/iCG.html' | relative_url }}">iCG</a></li>
+      <li><a data-course-id="iVR" href="{{ '/Courses/iVR.html' | relative_url }}">iVR</a></li>
+      <li><a data-course-id="MREAL" href="{{ '/Courses/MREAL.html' | relative_url }}">社会連携プログラム（MREAL）</a></li>
+      <li><a data-course-id="Seminar" href="{{ '/Courses/Seminar.html' | relative_url }}">映像文化演習（3・4回生）</a></li>
+      <li><a data-course-id="GraduationResearch" href="{{ '/Courses/GraduationResearch.html' | relative_url }}">卒業研究（4回生）</a></li>
     </ul>
   </div>
   <p class="cn-map-link"><a href="{{ '/Curriculum/CurriculumMap.html' | relative_url }}">教育体系の全体解説</a></p>
