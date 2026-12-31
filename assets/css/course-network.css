@@ -42,3 +42,11 @@
 .cn-map-link{font-size:.82rem;margin:.7rem 0 0}
 @media(prefers-color-scheme:dark){.course-net{--cn-text:#e0e8f1;--cn-muted:#b6c4d3;--cn-border:#455568;--cn-bg:#202b38;--cn-card:#25313e;--cn-focus:#a5c8ed}.course-net a{color:#a7cbf1}.cn-controls button[aria-pressed="true"]{background:#38516a;border-color:#91b1ce;color:#f0f5fa}.cn-node.selected rect,.cn-node:focus-visible rect{stroke:#80b0da}}
 @media(prefers-reduced-motion:reduce){.course-net *{scroll-behavior:auto!important}}
+
+/* v1.1 — undergraduate learning crystallization */
+.cn-graph .cn-edge.crystallization{stroke:#8a63a8;stroke-width:2.6}
+.cn-node[data-type="crystallization"] rect{fill:#f5eef9;stroke:#9a78b6}
+.cn-line.crystallization{border-color:#8a63a8}
+.cn-layer rect{fill:#7798b7;fill-opacity:.07;stroke:#7798b7;stroke-opacity:.35;stroke-dasharray:4 4}
+.cn-layer.crystallization rect{fill:#8a63a8;stroke:#8a63a8}
+.cn-layer text,.cn-graduation{fill:var(--cn-muted);font:600 12px system-ui,-apple-system,"Noto Sans JP",sans-serif}
