@@ -1,8 +1,8 @@
 <section class="course-net" data-course-network data-current="{{ include.current | default: 'all' | escape }}" aria-label="科目ネットワーク">
   <h2>科目ネットワーク <small>Curriculum Network</small></h2>
-  <p class="cn-intro">科目を選ぶと接続の意味を表示します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は教育内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
+  <p class="cn-intro">科目を選ぶと接続の意味を表示します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は学習内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
   <div class="cn-controls" hidden>
-    <button type="button" data-layout="curriculum" aria-pressed="true">教育体系</button>
+    <button type="button" data-layout="curriculum" aria-pressed="true">学習体系</button>
     <button type="button" data-layout="network" aria-pressed="false">ネットワーク</button>
     <button type="button" data-reset>配置を戻す</button>
     <button type="button" data-all>全体表示</button>
@@ -27,7 +27,7 @@
       <li><a data-course-id="GraduationResearch" href="{{ '/Courses/GraduationResearch.html' | relative_url }}">卒業研究（4回生）</a></li>
     </ul>
   </div>
-  <p class="cn-map-link"><a href="{{ '/Curriculum/CurriculumMap.html' | relative_url }}">教育体系の全体解説</a></p>
+  <p class="cn-map-link"><a href="{{ '/Curriculum/CurriculumMap.html' | relative_url }}">学習体系の全体解説</a></p>
 </section>
 <link rel="stylesheet" href="{{ '/assets/css/course-network.css' | relative_url }}">
 <script src="{{ '/assets/js/course-network.js' | relative_url }}" defer></script>
