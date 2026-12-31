@@ -1,4 +1,4 @@
-# Classroom
+# Classroom /映像学部クリエイティブテクノロジーゾーン・大島担当科目
 
 Education, Curriculum & Teaching Practice Archive
 
@@ -24,10 +24,10 @@ Education, Curriculum & Teaching Practice Archive
 
 各文書は初期整理版（Version 0.1）とし，教育実践を通じて更新する．
 
-## 2. 教育体系と実践
+## 2. 学習体系と実践
 
-- [教育体系](Curriculum/CurriculumMap.md)
-- [科目別資料（7科目の相互リンク）](Courses/index.md)
+- [学習体系](Curriculum/CurriculumMap.md)
+- [科目ネットワーク（7科目の相互リンク）](Courses/index.md)
   - [クリエイティブテクノロジー・リーディング](Courses/CT-Reading.md)
   - [バーチャルリアリティ](Courses/VR.md)
   - [クリエイティブテクノロジー実習Ⅰ（iCG）](Courses/iCG.md)
