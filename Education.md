@@ -4,7 +4,7 @@ title: 教育の考え方
 ---
 # 教育の考え方
 
-[科目ネットワーク（トップページ）](index.html)
+[ポータルへ戻る](./) ／ [科目一覧](Courses/List.html) ／ [科目ネットワーク](Courses/)
 
 Education, Curriculum & Teaching Practice Archive
 
