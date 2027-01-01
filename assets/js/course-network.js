@@ -1,4 +1,4 @@
-/* Classroom course network v1.3 — dependency-free, user-driven motion. */
+/* Classroom course network v1.4 — dependency-free, user-driven motion. */
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
@@ -39,7 +39,10 @@
     const href=Object.fromEntries(fallback.map(a=>[a.dataset.courseId,a.href]));
     if(nodes.some(n=>!href[n.id]))throw new Error('Missing course link');
     const nodeEls={}, edgeEls=[];
-    let layout='curriculum', selected=current, pos={}, W=720,H=620,nw=164,nh=66, raf=0, dragging=null,narrow=false;
+    const modeKey='Classroom.courseNetwork.layout';
+    let savedMode='curriculum';
+    try{if(sessionStorage.getItem(modeKey)==='network')savedMode='network';}catch(e){}
+    let layout=savedMode, selected=current, pos={}, W=720,H=620,nw=164,nh=66, raf=0, dragging=null,narrow=false;
     const uid='cn-arrow-'+(++count);
     const defs=make('defs'), marker=make('marker',{id:uid,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
     marker.append(make('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#477e78'}));defs.append(marker);
@@ -159,7 +162,8 @@
       edges.filter(e=>e.a===id||e.b===id).forEach(e=>{const other=nodes.find(v=>v.id===(e.a===id?e.b:e.a));const li=html('li'),a=html('a',other.label);a.href=href[other.id];li.append(a,document.createTextNode('：'+e.desc));list.append(li);});detail.append(list);
     }
     const buttons=root.querySelectorAll('[data-layout]');
-    buttons.forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));move(true);}));
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));
+    buttons.forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;try{sessionStorage.setItem(modeKey,layout);}catch(e){}buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));move(true);}));
     root.querySelector('[data-reset]').addEventListener('click',()=>move(true));
     root.querySelector('[data-all]').addEventListener('click',()=>{select(null);if(layout==='network')move(true);});
     size(true);select(current);
