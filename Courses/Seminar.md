@@ -4,6 +4,8 @@ title: 映像文化演習
 ---
 # 映像文化演習
 
+[ポータルへ戻る](../) ／ [科目一覧](List.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
+
 **3回生・4回生｜学びの結晶化（Crystallization of Learning）**
 
 クリエイティブ・テクノロジーゾーン｜14クラス｜大島登志一
@@ -83,4 +85,4 @@ Embodied Sphere Laboratory（ESL）の活動として，学生一人ひとりの
 
 2027年度映像文化演習要項（14クラス）に基づく学習内容の紹介．履修・選考等の手続きに関する情報は掲載対象外としています．
 
-[科目ネットワーク](index.html) ／ [学習体系](../Curriculum/CurriculumMap.html)
+
