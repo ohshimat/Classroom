@@ -13,6 +13,8 @@ title: "クリエイティブテクノロジー実習Ⅰ（iCG）"
 ## 意義・目的
 プログラミングの基礎を踏まえ，インタラクティブなCG映像を設計・開発する知識と技能を身につける．3DCGの基本原理とプログラムの動作との対応を理解し，特定の高機能開発環境だけに依存しない技術的基盤を形成する．
 
+<figure style="margin:1.5em 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" role="img" aria-label="CGの生成過程：形状・シーン、座標変換、描画処理、映像" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif"><title>CGの生成過程</title><rect x="42" y="8" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="32" text-anchor="middle" font-size="14" fill="#203344">形状・シーン</text><path d="M180 46v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="62" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="86" text-anchor="middle" font-size="14" fill="#203344">座標変換</text><path d="M180 100v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="116" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="140" text-anchor="middle" font-size="14" fill="#203344">描画処理</text><path d="M180 154v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="170" width="276" height="38" rx="8" fill="#eee6f6" stroke="#76539b"/><text x="180" y="194" text-anchor="middle" font-size="14" fill="#203344">映像</text></svg><figcaption style="text-align:center;font-size:.9em">CGの生成過程（概念図）</figcaption></figure>
+
 ## 学びの内容
 - C/C++，OpenGL・GLUT，固定機能パイプラインを中心としたグラフィックスプログラミング
 - 幾何変換・投影変換，描画，照明・材質，シェーディング，アニメーション
