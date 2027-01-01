@@ -13,6 +13,8 @@ title: "クリエイティブテクノロジー・リーディング"
 ## 意義・目的
 クリエイティブ・テクノロジーとは何かを，身体性の拡張と多感覚的な映像体験を実現するVRを主要な題材として学び，考察する．個々の技術の理解に加え，技術の融合，研究動向，社会的影響を学術的な視点から捉え，自身の研究領域へ接続することを目指す．大学院科目として，既存知識の習得から研究課題の探求へと学びを発展させる．
 
+<figure style="margin:1.5em 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" role="img" aria-label="研究論文から学ぶ：論文調査、読解・分析、議論、考察" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif"><title>研究論文から学ぶ</title><rect x="42" y="8" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="32" text-anchor="middle" font-size="14" fill="#203344">論文調査</text><path d="M180 46v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="62" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="86" text-anchor="middle" font-size="14" fill="#203344">読解・分析</text><path d="M180 100v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="116" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="140" text-anchor="middle" font-size="14" fill="#203344">議論</text><path d="M180 154v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="170" width="276" height="38" rx="8" fill="#eee6f6" stroke="#76539b"/><text x="180" y="194" text-anchor="middle" font-size="14" fill="#203344">考察</text></svg><figcaption style="text-align:center;font-size:.9em">研究論文から学ぶ（概念図）</figcaption></figure>
+
 ## 学びの内容
 - 人間の知覚・認知とVRの意義，VRシステムを構成する要素技術
 - ディスプレイ，ヒューマンインタフェース，CG，AI，物理シミュレーション，通信技術
