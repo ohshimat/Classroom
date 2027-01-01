@@ -1,4 +1,4 @@
-/* Classroom course network v1.5 — dependency-free, user-driven motion. */
+/* Classroom course network v1.6 — dependency-free, user-driven motion. */
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
@@ -145,7 +145,7 @@
       Object.values(nodeEls).forEach(({rect,label,sub})=>{rect.setAttribute('x',-nw/2);rect.setAttribute('y',-nh/2);rect.setAttribute('width',nw);rect.setAttribute('height',nh);label.setAttribute('font-size',small?14:17);sub.setAttribute('font-size',small?11:12);});
       move(false);
     }
-    function openCourse(id){if(layout==='network'&&selected!==id){select(id);move(true);return;}if(id===current){select(id);return;}window.location.assign(href[id]);}
+    function openCourse(id){if(selected!==id){select(id);if(layout==='network')move(true);return;}if(id===current){select(id);return;}window.location.assign(href[id]);}
     function select(id){
       selected=id;
       nodes.forEach(n=>{const g=nodeEls[n.id].g;g.classList.toggle('selected',n.id===id);if(n.id===current)g.setAttribute('aria-current','page');});
