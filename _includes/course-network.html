@@ -1,12 +1,25 @@
 <section class="course-net" data-course-network data-current="{{ include.current | default: 'all' | escape }}" aria-label="科目ネットワーク">
-  <h2>科目ネットワーク <small>Curriculum Network</small></h2>
-  <p class="cn-intro">学習体系では科目を選ぶと説明ページへ移動します．ネットワークでは選んだ科目が中央へ移動し，他の科目が周囲に再配置されます．中央の科目を再選択すると説明ページへ移動します．科目ページを移動しても選択した表示モードを維持します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は学習内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
+  {% unless include.current == 'all' %}<h2>科目ネットワーク</h2>{% endunless %}
   <div class="cn-controls" hidden>
     <button type="button" data-layout="curriculum" aria-pressed="true">学習体系</button>
     <button type="button" data-layout="network" aria-pressed="false">ネットワーク</button>
     <button type="button" data-reset>配置を戻す</button>
     <button type="button" data-all>全体表示</button>
+    <button type="button" data-help aria-haspopup="dialog">ⓘ 操作方法</button>
   </div>
+  <dialog class="cn-help" aria-label="操作方法">
+    <h3>操作方法</h3>
+    <dl>
+      <dt>学習体系</dt><dd>科目を選択すると説明ページへ移動します．</dd>
+      <dt>ネットワーク</dt><dd>選択した科目が中央へ移動し，他の科目が周囲に再配置されます．中央の科目を再選択すると説明ページへ移動します．</dd>
+      <dt>ドラッグ</dt><dd>科目ノードの配置を変更します．</dd>
+      <dt>配置を戻す</dt><dd>現在のモードの標準配置に戻します．</dd>
+      <dt>全体表示</dt><dd>選択を解除し，全科目の関係を表示します．</dd>
+      <dt>表示モード</dt><dd>同一タブで科目ページを移動しても維持されます．</dd>
+      <dt>接続線</dt><dd>紫色の矢印は学びの結晶化を示します．矢印は学習内容の発展関係であり，正式な履修順序ではありません．</dd>
+    </dl>
+    <form method="dialog"><button type="submit" autofocus>閉じる</button></form>
+  </dialog>
   <svg class="cn-graph" role="group" aria-label="操作可能な7科目の関係図" hidden></svg>
   <div class="cn-legend" hidden>
     <span><i class="cn-line sequence"></i>実装の発展</span>
@@ -29,5 +42,5 @@
   </div>
   <p class="cn-map-link"><a href="{{ '/Curriculum/CurriculumMap.html' | relative_url }}">学習体系の全体解説</a></p>
 </section>
-<link rel="stylesheet" href="{{ '/assets/css/course-network.css' | relative_url }}">
-<script src="{{ '/assets/js/course-network.js' | relative_url }}?v=1.4" defer></script>
+<link rel="stylesheet" href="{{ '/assets/css/course-network.css' | relative_url }}?v=1.5">
+<script src="{{ '/assets/js/course-network.js' | relative_url }}?v=1.5" defer></script>
