@@ -1,6 +1,6 @@
 <section class="course-net" data-course-network data-current="{{ include.current | default: 'all' | escape }}" aria-label="科目ネットワーク">
   <h2>科目ネットワーク <small>Curriculum Network</small></h2>
-  <p class="cn-intro">科目をクリックまたはタップすると，その科目の説明ページへ移動します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は学習内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
+  <p class="cn-intro">学習体系では科目を選ぶと説明ページへ移動します．ネットワークでは選んだ科目が中央へ移動し，他の科目が周囲に再配置されます．中央の科目を再選択すると説明ページへ移動します．ノードをドラッグして配置を変えられます．紫色の矢印は学部での学びの結晶化を示します．矢印は学習内容の発展関係であり，正式な履修順序を指定するものではありません．</p>
   <div class="cn-controls" hidden>
     <button type="button" data-layout="curriculum" aria-pressed="true">学習体系</button>
     <button type="button" data-layout="network" aria-pressed="false">ネットワーク</button>
@@ -30,4 +30,4 @@
   <p class="cn-map-link"><a href="{{ '/Curriculum/CurriculumMap.html' | relative_url }}">学習体系の全体解説</a></p>
 </section>
 <link rel="stylesheet" href="{{ '/assets/css/course-network.css' | relative_url }}">
-<script src="{{ '/assets/js/course-network.js' | relative_url }}?v=1.2" defer></script>
+<script src="{{ '/assets/js/course-network.js' | relative_url }}?v=1.3" defer></script>
