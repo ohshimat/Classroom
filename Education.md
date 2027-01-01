@@ -12,6 +12,8 @@ Education, Curriculum & Teaching Practice Archive
 
 **教育の本質的な思考と創造的な判断に集中する．**
 
+<figure style="margin:1.5em 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 254" role="img" aria-label="開かれた学習環境：教材へのアクセス、科目横断の学び、研究・制作、成果の共有、循環" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif"><title>開かれた学習環境</title><rect x="42" y="8" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="32" text-anchor="middle" font-size="14" fill="#203344">教材へのアクセス</text><path d="M180 46v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="62" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="86" text-anchor="middle" font-size="14" fill="#203344">科目横断の学び</text><path d="M180 100v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="116" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="140" text-anchor="middle" font-size="14" fill="#203344">研究・制作</text><path d="M180 154v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="170" width="276" height="38" rx="8" fill="#eee6f6" stroke="#76539b"/><text x="180" y="194" text-anchor="middle" font-size="14" fill="#203344">成果の共有</text><path d="M318 189 H339 V27 H319 m5 -5 -5 5 5 5" fill="none" stroke="#41766b" stroke-width="1.8"/><text x="180" y="242" text-anchor="middle" font-size="12" fill="#41766b">経験を次の学びへ還元</text></svg><figcaption style="text-align:center;font-size:.9em">開かれた学習環境（概念図）</figcaption></figure>
+
 ## Classroom Charter｜Classroom憲章
 
 **授業は期間を持つが，学びには期間を設けない．**
