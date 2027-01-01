@@ -50,3 +50,6 @@
 .cn-layer rect{fill:#7798b7;fill-opacity:.07;stroke:#7798b7;stroke-opacity:.35;stroke-dasharray:4 4}
 .cn-layer.crystallization rect{fill:#8a63a8;stroke:#8a63a8}
 .cn-layer text,.cn-graduation{fill:var(--cn-muted);font:600 12px system-ui,-apple-system,"Noto Sans JP",sans-serif}
+
+/* v1.5 — compact help dialog */
+.cn-help{width:min(90vw,520px);max-height:85vh;overflow:auto;border:1px solid var(--cn-border);border-radius:14px;padding:22px;background:var(--cn-card);color:var(--cn-text);box-shadow:0 12px 40px #0003}.cn-help::backdrop{background:#17243288}.cn-help h3{margin:0 0 12px;color:inherit}.cn-help dt{font-weight:600;margin-top:10px}.cn-help dd{margin:3px 0 0;font-size:.9rem;line-height:1.6}.cn-help form{margin-top:18px;text-align:right}.cn-help button{font:inherit;padding:8px 20px;border:1px solid var(--cn-border);border-radius:7px;background:var(--cn-card);color:var(--cn-text);cursor:pointer}
