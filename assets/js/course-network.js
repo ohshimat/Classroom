@@ -1,4 +1,4 @@
-/* Classroom course network v1.2 — dependency-free, user-driven motion. */
+/* Classroom course network v1.3 — dependency-free, user-driven motion. */
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
@@ -91,9 +91,9 @@
         const cx=W/2, left=narrow?59:106, right=W-left;
         return {'CT-Reading':{x:cx,y:52},VR:{x:cx,y:166},iCG:{x:left,y:276},iVR:{x:cx,y:276},MREAL:{x:right,y:276},Seminar:{x:cx,y:425},GraduationResearch:{x:cx,y:536}};
       }
-      const order=['CT-Reading','VR','MREAL','GraduationResearch','Seminar','iVR','iCG'];
+      const order=['CT-Reading','VR','MREAL','GraduationResearch','Seminar','iVR','iCG'].filter(id=>id!==selected);
       const rx=narrow?118:250,ry=235;
-      return Object.fromEntries(order.map((id,i)=>{const a=-Math.PI/2+i*Math.PI*2/order.length;return [id,{x:W/2+rx*Math.cos(a),y:H/2+ry*Math.sin(a)}];}));
+      const result=Object.fromEntries(order.map((id,i)=>{const a=-Math.PI/2+i*Math.PI*2/order.length;return [id,{x:W/2+rx*Math.cos(a),y:H/2+ry*Math.sin(a)}];}));if(selected)result[selected]={x:W/2,y:H/2};return result;
     }
     function boundary(p,q){
       const dx=q.x-p.x,dy=q.y-p.y;
@@ -142,14 +142,14 @@
       Object.values(nodeEls).forEach(({rect,label,sub})=>{rect.setAttribute('x',-nw/2);rect.setAttribute('y',-nh/2);rect.setAttribute('width',nw);rect.setAttribute('height',nh);label.setAttribute('font-size',small?14:17);sub.setAttribute('font-size',small?11:12);});
       move(false);
     }
-    function openCourse(id){if(id===current){select(id);return;}window.location.assign(href[id]);}
+    function openCourse(id){if(layout==='network'&&selected!==id){select(id);move(true);return;}if(id===current){select(id);return;}window.location.assign(href[id]);}
     function select(id){
       selected=id;
       nodes.forEach(n=>{const g=nodeEls[n.id].g;g.classList.toggle('selected',n.id===id);if(n.id===current)g.setAttribute('aria-current','page');});
       edgeEls.forEach(({e,path})=>{const active=!!id&&(e.a===id||e.b===id);path.classList.toggle('active',active);path.classList.toggle('muted',!!id&&!active);});
       detail.replaceChildren();
       if(!id){
-        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．科目をクリックまたはタップすると説明ページへ移動する．'));
+        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．学習体系では科目を選ぶと説明ページへ移動する．ネットワークでは選んだ科目を中央に配置し，再選択で説明ページへ移動する．'));
         const list=html('ul');nodes.forEach(n=>{const li=html('li'),a=html('a',n.name);a.href=href[n.id];if(n.id===current)a.setAttribute('aria-current','page');li.append(a);list.append(li);});detail.append(list);return;
       }
       const n=nodes.find(v=>v.id===id);
@@ -161,7 +161,7 @@
     const buttons=root.querySelectorAll('[data-layout]');
     buttons.forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));move(true);}));
     root.querySelector('[data-reset]').addEventListener('click',()=>move(true));
-    root.querySelector('[data-all]').addEventListener('click',()=>select(null));
+    root.querySelector('[data-all]').addEventListener('click',()=>{select(null);if(layout==='network')move(true);});
     size(true);select(current);
     root.querySelectorAll('.cn-controls,.cn-graph,.cn-legend,.cn-detail').forEach(el=>el.removeAttribute('hidden'));
     root.querySelector('.cn-fallback').hidden=true;
