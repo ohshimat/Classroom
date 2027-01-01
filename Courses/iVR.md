@@ -4,7 +4,7 @@ title: "クリエイティブテクノロジー実習Ⅱ（iVR）"
 ---
 # クリエイティブテクノロジー実習Ⅱ（iVR）
 
-[Classroom](../index.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
+[ポータルへ戻る](../) ／ [科目一覧](List.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
 
 {% include course-network.html current="iVR" %}
 
