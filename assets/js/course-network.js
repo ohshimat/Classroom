@@ -1,4 +1,4 @@
-/* Classroom course network v1.4 — dependency-free, user-driven motion. */
+/* Classroom course network v1.5 — dependency-free, user-driven motion. */
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
@@ -152,7 +152,7 @@
       edgeEls.forEach(({e,path})=>{const active=!!id&&(e.a===id||e.b===id);path.classList.toggle('active',active);path.classList.toggle('muted',!!id&&!active);});
       detail.replaceChildren();
       if(!id){
-        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．学習体系では科目を選ぶと説明ページへ移動する．ネットワークでは選んだ科目を中央に配置し，再選択で説明ページへ移動する．'));
+        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．科目を選んで学びの関係を探索する．'));
         const list=html('ul');nodes.forEach(n=>{const li=html('li'),a=html('a',n.name);a.href=href[n.id];if(n.id===current)a.setAttribute('aria-current','page');li.append(a);list.append(li);});detail.append(list);return;
       }
       const n=nodes.find(v=>v.id===id);
@@ -166,6 +166,8 @@
     buttons.forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;try{sessionStorage.setItem(modeKey,layout);}catch(e){}buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));move(true);}));
     root.querySelector('[data-reset]').addEventListener('click',()=>move(true));
     root.querySelector('[data-all]').addEventListener('click',()=>{select(null);if(layout==='network')move(true);});
+    const help=root.querySelector('.cn-help'), helpButton=root.querySelector('[data-help]');
+    if(help&&helpButton){if(typeof help.showModal==='function'){helpButton.addEventListener('click',()=>help.showModal());help.addEventListener('close',()=>helpButton.focus());}else{helpButton.hidden=true;}}
     size(true);select(current);
     root.querySelectorAll('.cn-controls,.cn-graph,.cn-legend,.cn-detail').forEach(el=>el.removeAttribute('hidden'));
     root.querySelector('.cn-fallback').hidden=true;
