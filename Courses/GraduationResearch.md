@@ -4,6 +4,8 @@ title: 卒業研究
 ---
 # 卒業研究
 
+[ポータルへ戻る](../) ／ [科目一覧](List.html) ／ [科目ネットワーク](./) ／ [学習体系](../Curriculum/CurriculumMap.html)
+
 **4回生｜学びの結晶化（Crystallization of Learning）**
 
 {% include course-network.html current="GraduationResearch" %}
@@ -26,4 +28,4 @@ title: 卒業研究
 
 本ページはClassroomの学習体系における位置づけを示す初期整理であり，正式な授業内容・履修条件・成績評価方法は大学の公式シラバスを参照すること．
 
-[科目ネットワーク](index.html) ／ [学習体系](../Curriculum/CurriculumMap.html)
+
