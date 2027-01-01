@@ -33,6 +33,8 @@ Embodied Sphere Laboratory（ESL）の活動として，学生一人ひとりの
 - 離れた場所にいる人と同じ空間を共有する．
 - AIと協力して新しい表現や知識を生み出す．
 
+<figure style="margin:1.5em 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 254" role="img" aria-label="研究・制作の循環：関心・問い、企画・試作、体験評価、改善・発表、循環" style="width:100%;max-width:560px;display:block;margin:auto;font-family:sans-serif"><title>研究・制作の循環</title><rect x="42" y="8" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="32" text-anchor="middle" font-size="14" fill="#203344">関心・問い</text><path d="M180 46v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="62" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="86" text-anchor="middle" font-size="14" fill="#203344">企画・試作</text><path d="M180 100v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="116" width="276" height="38" rx="8" fill="#e8f2f5" stroke="#47799f"/><text x="180" y="140" text-anchor="middle" font-size="14" fill="#203344">体験評価</text><path d="M180 154v14 m-5 -5 5 5 5 -5" fill="none" stroke="#47799f" stroke-width="1.8"/><rect x="42" y="170" width="276" height="38" rx="8" fill="#eee6f6" stroke="#76539b"/><text x="180" y="194" text-anchor="middle" font-size="14" fill="#203344">改善・発表</text><path d="M318 189 H339 V27 H319 m5 -5 -5 5 5 5" fill="none" stroke="#41766b" stroke-width="1.8"/><text x="180" y="242" text-anchor="middle" font-size="12" fill="#41766b">経験を次の学びへ還元</text></svg><figcaption style="text-align:center;font-size:.9em">研究・制作の循環（概念図）</figcaption></figure>
+
 ## 到達目標
 
 1. **理解**：VR，MR，AIなどの基本的な特徴と活用方法を理解する．
