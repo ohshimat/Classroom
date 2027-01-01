@@ -1,4 +1,4 @@
-/* Classroom course network v1.1 — dependency-free, user-driven motion. */
+/* Classroom course network v1.2 — dependency-free, user-driven motion. */
 (() => {
   'use strict';
   const NS='http://www.w3.org/2000/svg';
@@ -60,14 +60,14 @@
       edgeLayer.append(path);edgeEls.push({e,path});
     });
     nodes.forEach(n=>{
-      const g=make('g',{class:'cn-node'+(current===n.id?' current':''),'data-type':n.type,role:'button',tabindex:'0','aria-label':n.name+(current===n.id?'（現在のページ）':''),'aria-pressed':'false'});
+      const g=make('g',{class:'cn-node'+(current===n.id?' current':''),'data-type':n.type,role:'link',tabindex:'0','aria-label':n.name+(current===n.id?'（現在のページ）':'')});
       const title=make('title');title.textContent=n.name;g.append(title);
       const rect=make('rect',{rx:12});
       const label=make('text',{'font-weight':650,'font-size':17,y:current===n.id?-6:-3});label.textContent=n.label;
       const sub=make('text',{class:'cn-sub','font-size':12,y:current===n.id?12:17});sub.textContent=n.sub;
       g.append(rect,label,sub);
       if(current===n.id){const t=make('text',{class:'cn-current',y:26});t.textContent='現在の科目';g.append(t);}
-      g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id);}});
+      g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openCourse(n.id);}});
       g.addEventListener('pointerdown',ev=>{
         if(ev.button!==0||dragging)return;
         ev.preventDefault();g.focus({preventScroll:true});cancelAnimationFrame(raf);
@@ -80,7 +80,7 @@
         if(Math.hypot(dx,dy)>5)dragging.moved=true;
         if(dragging.moved){pos[n.id]={x:clamp(dragging.ox+dx,nw/2+7,W-nw/2-7),y:clamp(dragging.oy+dy,nh/2+7,H-nh/2-7)};render();}
       });
-      const end=ev=>{if(!dragging||dragging.pointer!==ev.pointerId||dragging.id!==n.id)return;const d=dragging;dragging=null;if(ev.type==='pointerup'&&!d.moved)select(n.id);};
+      const end=ev=>{if(!dragging||dragging.pointer!==ev.pointerId||dragging.id!==n.id)return;const d=dragging;dragging=null;if(ev.type==='pointerup'&&!d.moved)openCourse(n.id);};
       g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);g.addEventListener('lostpointercapture',end);
       nodeLayer.append(g);nodeEls[n.id]={g,rect,label,sub};
     });
@@ -142,13 +142,14 @@
       Object.values(nodeEls).forEach(({rect,label,sub})=>{rect.setAttribute('x',-nw/2);rect.setAttribute('y',-nh/2);rect.setAttribute('width',nw);rect.setAttribute('height',nh);label.setAttribute('font-size',small?14:17);sub.setAttribute('font-size',small?11:12);});
       move(false);
     }
+    function openCourse(id){if(id===current){select(id);return;}window.location.assign(href[id]);}
     function select(id){
       selected=id;
-      nodes.forEach(n=>{const g=nodeEls[n.id].g;g.classList.toggle('selected',n.id===id);g.setAttribute('aria-pressed',String(n.id===id));});
+      nodes.forEach(n=>{const g=nodeEls[n.id].g;g.classList.toggle('selected',n.id===id);if(n.id===current)g.setAttribute('aria-current','page');});
       edgeEls.forEach(({e,path})=>{const active=!!id&&(e.a===id||e.b===id);path.classList.toggle('active',active);path.classList.toggle('muted',!!id&&!active);});
       detail.replaceChildren();
       if(!id){
-        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．科目を選択すると接続の意味と詳細ページへのリンクを表示する．'));
+        detail.append(html('h3','7科目の学びの接続'),html('p','VR・iCG・iVR・MREALで獲得した学びを映像文化演習で統合し，卒業研究へ結晶化する．CTリーディングは大学院の研究・考察の系統として別に位置づける．科目をクリックまたはタップすると説明ページへ移動する．'));
         const list=html('ul');nodes.forEach(n=>{const li=html('li'),a=html('a',n.name);a.href=href[n.id];if(n.id===current)a.setAttribute('aria-current','page');li.append(a);list.append(li);});detail.append(list);return;
       }
       const n=nodes.find(v=>v.id===id);
